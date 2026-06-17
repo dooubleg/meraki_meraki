@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.section-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 50px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+}
+
+.section-block img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.section-text {
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.section-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #B22222;
+}
+
+.section-desc {
+    font-size: 1.15rem;
+    color: #444;
+    margin-top: 10px;
+}
+
+.section-button {
+    margin-top: 25px;
+    background: #B22222;
+    color: white;
+    padding: 12px 26px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    text-decoration: none;
+    width: fit-content;
+}
+
+.section-button:hover {
+    background: #8B1722;
+    color: white;
+}
+
+.info-section {
+    padding: 50px 10px;
+    text-align: center;
+}
+
+.info-section h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #B22222;
+}
+
+.info-section p {
+    font-size: 1.2rem;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+.btn-menu {
+    margin-top: 25px;
+    background: #B22222;
+    padding: 12px 30px;
+    color: white;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+.btn-menu:hover {
+    background: #8B1722;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    .section-block {
+        grid-template-columns: 1fr;
+    }
+
+    .section-text {
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .section-button {
+        margin: 15px auto 0;
+    }
+}
+</style>
+
+
+<!-- BLOQUE 1 -->
+<div class="section-block">
+    <div>
+        <img src="{{ url_for('static', filename='img/fresas_chocolate1.jpeg') }}">
+    </div>
+    <div class="section-text">
+        <h2 class="section-title">Cada fresa es única 🍓</h2>
+        <p class="section-desc">
+            Deliciosas, frescas y bañadas en chocolate artesanal Meraki.
+            El antojo perfecto, hecho con amor.
+        </p>
+        <a href="{{ url_for('menu') }}" class="section-button">Ver menú</a>
+    </div>
+</div>
+
+<!-- BLOQUE 2 -->
+<div class="section-block">
+    <div class="section-text">
+        <h2 class="section-title">Fresas Dubái ✨</h2>
+        <p class="section-desc">
+            Crema de pistache, kataifi crujiente y chocolate belga.
+            Nuestra especialidad más pedida.
+        </p>
+        <a href="{{ url_for('menu') }}" class="section-button">Probar ahora</a>
+    </div>
+    <div>
+        <img src="{{ url_for('static', filename='img/fresas_dubai1.jpeg') }}">
+    </div>
+</div>
+
+<!-- BLOQUE 3: FRESAS CON CREMA -->
+<div class="section-block">
+    <div>
+        <img src="{{ url_for('static', filename='img/fresas_crema.jpeg') }}">
+    </div>
+    <div class="section-text">
+        <h2 class="section-title">Fresas con crema 🍓🥛</h2>
+        <p class="section-desc">
+            Fresas frescas acompañadas de una deliciosa crema dulce.
+            Un clásico suave, cremoso y perfecto para cualquier antojo.
+        </p>
+        <a href="{{ url_for('menu') }}" class="section-button">Ordenar ahora</a>
+    </div>
+</div>
+
+<!-- BLOQUE 4 -->
+<div class="section-block">
+    <div class="section-text">
+        <h2 class="section-title">Manzanas con chocolate 🍏🍫</h2>
+        <p class="section-desc">
+            Chocolate Meraki, toppings premium y un toque artesanal que enamora.
+        </p>
+        <a href="{{ url_for('menu') }}" class="section-button">Ver sabores</a>
+    </div>
+    <div>
+        <img src="{{ url_for('static', filename='img/manzanas_chocolate.jpeg') }}">
+    </div>
+</div>
+
+<!-- BLOQUE 5 -->
+<div class="section-block">
+    <div>
+        <img src="{{ url_for('static', filename='img/manzanas_chamoy.jpeg') }}">
+    </div>
+    <div class="section-text">
+        <h2 class="section-title">Manzanas con chamoy 🌶🍏</h2>
+        <p class="section-desc">
+            Para los amantes del chilito: chamoy, miguelito y toppings enchilados.
+        </p>
+        <a href="{{ url_for('menu') }}" class="section-button">Antojarme</a>
+    </div>
+</div>
+
+<!-- BLOQUE 6: BOX -->
+<div class="section-block">
+    <div class="section-text">
+        <h2 class="section-title">Box Mundial ⚽</h2>
+        <p class="section-desc">
+            Presentamos nuestras cajas para vivir la pasión del futbol.
+            Un snack con manzanas y fresas a tu gusto.
+        </p>
+        <a href="{{ url_for('menu') }}" class="section-button">Quiero probarlos</a>
+    </div>
+    <div>
+        <img src="{{ url_for('static', filename='img/Mundial.jpeg') }}">
+    </div>
+</div>
+
+<!-- HORARIOS Y UBICACIÓN -->
+<div class="info-section">
+    <h2>📍 Ubicación</h2>
+    <p>
+        Toluca, Estado de México<br>
+        Pick-up y entregas a domicilio disponibles.
+    </p>
+
+    <h2 class="mt-4">🕒 Horarios</h2>
+    <p>
+        Lunes a Domingo<br>
+        <strong>12:00 pm — 9:00 pm</strong>
+    </p>
+
+    <a href="{{ url_for('menu') }}" class="btn-menu">Hacer pedido 🍓</a>
+</div>
+
+{% endblock %}

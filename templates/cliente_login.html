@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="cliente-box">
+    <h1>Consulta tu pedido</h1>
+    <p>Ingresa tu número de teléfono o tu número de pedido, por ejemplo: <strong>PED-001</strong></p>
+
+    <form method="POST" action="{{ url_for('cliente_consultar') }}">
+        <label>Número de teléfono o pedido</label>
+        <input type="text" name="busqueda" class="form-control mb-3" placeholder="Ej. 7229805940 o PED-001" required>
+
+        <button class="btn-consultar w-100">Consultar pedido</button>
+    </form>
+</div>
+
+<style>
+.cliente-box {
+    max-width: 520px;
+    margin: 40px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    text-align: center;
+}
+
+.cliente-box h1 {
+    color: #B22222;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.btn-consultar {
+    background: #B22222;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+.btn-consultar:hover {
+    background: #8B1722;
+}
+</style>
+
+{% endblock %}

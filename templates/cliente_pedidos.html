@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="section-title">Estado de tu pedido</h1>
+
+<a href="{{ url_for('cliente_login') }}" class="btn btn-secondary mb-4">
+    Consultar otro pedido
+</a>
+
+{% if pedidos|length == 0 %}
+    <div class="alert alert-warning text-center">
+        No encontramos pedidos con: <strong>{{ busqueda }}</strong>
+    </div>
+{% endif %}
+
+{% for pedido in pedidos %}
+<div class="pedido-cliente-card">
+
+    <div class="pedido-header-cliente">
+        <h3>PED-{{ "%03d"|format(pedido["id"]) }}</h3>
+
+        <span class="estatus
+            {% if pedido['estatus'] == 'pendiente' %} pendiente
+            {% elif pedido['estatus'] == 'proceso' %} proceso
+            {% elif pedido['estatus'] == 'listo' %} listo
+            {% elif pedido['estatus'] == 'pagado' %} pagado
+            {% endif %}">
+            {{ pedido["estatus"] | capitalize }}
+        </span>
+    </div>
+
+    <p><strong>Cliente:</strong> {{ pedido["nombre_cliente"] }}</p>
+    <p><strong>Teléfono:</strong> {{ pedido["telefono"] }}</p>
+    <p><strong>Total:</strong> ${{ pedido["total"] }}</p>
+
+    {% if pedido["tiempo_estimado"] %}
+        <p><strong>Tiempo estimado:</strong> {{ pedido["tiempo_estimado"] }}</p>
+    {% endif %}
+
+    <hr>
+
+    <h5>Productos</h5>
+
+    {% for item in get_items(pedido["id"]) %}
+        <p>
+            <strong>{{ item["cantidad"] }}x</strong>
+            {{ item["nombre_producto"] }}
+            — ${{ item["precio"] }} c/u
+        </p>
+    {% endfor %}
+
+</div>
+{% endfor %}
+
+<style>
+.pedido-cliente-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    margin-bottom: 25px;
+}
+
+.pedido-header-cliente {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pedido-header-cliente h3 {
+    color: #ed3c3c;
+    font-weight: 800;
+}
+
+.estatus {
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.pendiente { background: #c0392b; }
+.proceso { background: #e67e22; }
+.listo { background: #27ae60; }
+.pagado { background: #145047; }
+</style>
+
+{% endblock %}

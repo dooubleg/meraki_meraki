@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .pedido-card {
+        background: white;
+        border-radius: 14px;
+        padding: 18px 22px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+
+    .pedido-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .pedido-id {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #B22222;
+    }
+
+    .estatus-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: .85rem;
+        font-weight: 600;
+        color: white;
+    }
+
+    .estatus-pendiente { background: #c0392b; }
+    .estatus-proceso { background: #e67e22; }
+    .estatus-listo { background: #27ae60; }
+    .estatus-pagado { background: #145047; }
+
+    .pedido-info p {
+        margin: 4px 0;
+        font-size: .95rem;
+    }
+
+    .btn-actualizar {
+        background: #B22222;
+        color: white;
+        padding: 6px 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: .9rem;
+    }
+
+    .btn-actualizar:hover {
+        background: #8B1722;
+    }
+
+    .btn-eliminar {
+        background: #c0392b;
+        color: white;
+        padding: 6px 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: .9rem;
+        width: 100%;
+    }
+
+    .btn-eliminar:hover {
+        background: #922b21;
+    }
+</style>
+
+<audio id="newOrderSound" src="{{ url_for('static', filename='sounds/new-notification-09-352705.mp3') }}"></audio>
+
+<h1 class="section-title mb-4">Pedidos del día</h1>
+
+{% if pedidos|length == 0 %}
+    <div class="alert alert-info text-center">
+        Aún no hay pedidos registrados.
+    </div>
+{% endif %}
+
+{% for pedido in pedidos %}
+<div class="pedido-card">
+
+    <div class="pedido-header">
+        <div class="pedido-id">PED-{{ "%03d"|format(pedido.id) }}</div>
+
+        <span class="estatus-badge
+            {% if pedido.estatus == 'pendiente' %} estatus-pendiente
+            {% elif pedido.estatus == 'proceso' %} estatus-proceso
+            {% elif pedido.estatus == 'listo' %} estatus-listo
+            {% elif pedido.estatus == 'pagado' %} estatus-pagado
+            {% endif %}">
+            {{ pedido.estatus | capitalize }}
+        </span>
+    </div>
+
+    <div class="pedido-info mt-2">
+        <p><strong>Cliente:</strong> {{ pedido.nombre_cliente }}</p>
+        <p><strong>Teléfono:</strong> {{ pedido.telefono }}</p>
+        <p><strong>Total:</strong> ${{ pedido.total }}</p>
+
+        <button class="btn btn-sm btn-outline-success mt-2"
+                data-bs-toggle="modal"
+                data-bs-target="#pedidoModal{{ pedido.id }}">
+            Ver detalles
+        </button>
+    </div>
+
+    <form action="{{ url_for('actualizar_pedido', id=pedido.id) }}"
+          method="POST" class="mt-3">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <select name="estatus" class="form-select">
+                    <option value="pendiente" {% if pedido.estatus=='pendiente' %}selected{% endif %}>Pendiente</option>
+                    <option value="proceso" {% if pedido.estatus=='proceso' %}selected{% endif %}>En proceso</option>
+                    <option value="listo" {% if pedido.estatus=='listo' %}selected{% endif %}>Listo para entregar</option>
+                    <option value="pagado" {% if pedido.estatus=='pagado' %}selected{% endif %}>Pagado</option>
+                </select>
+            </div>
+
+            <div class="col-md-5">
+                <input type="text" name="tiempo_estimado" class="form-control"
+                       value="{{ pedido.tiempo_estimado or '' }}"
+                       placeholder="Tiempo estimado (ej. 15 min)">
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn-actualizar w-100" type="submit">
+                    Guardar
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <form action="{{ url_for('eliminar_pedido', id=pedido.id) }}"
+          method="POST"
+          class="mt-2"
+          onsubmit="return confirm('¿Eliminar este pedido? Esta acción no se puede deshacer.');">
+        <button type="submit" class="btn-eliminar">
+            🗑️ Eliminar pedido
+        </button>
+    </form>
+</div>
+
+<!-- MODAL DETALLES -->
+<div class="modal fade" id="pedidoModal{{ pedido.id }}" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Detalles PED-{{ "%03d"|format(pedido.id) }}</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                {% for item in get_items(pedido.id) %}
+                <p>
+                    <strong>{{ item.cantidad }}x</strong> — {{ item.nombre_producto }}<br>
+                    <span>${{ item.precio }} c/u</span>
+                </p>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endfor %}
+
+<script>
+let lastSeen = {{ pedidos|length > 0 and pedidos[0].id or 0 }};
+let stored = localStorage.getItem("lastSeenOrder") || 0;
+
+if (lastSeen > stored) {
+    const sound = document.getElementById("newOrderSound");
+    if (sound) {
+        sound.volume = 0.7;
+        sound.play();
+    }
+    localStorage.setItem("lastSeenOrder", lastSeen);
+}
+</script>
+
+{% endblock %}

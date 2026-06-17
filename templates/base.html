@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meraki Apples</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f7f4ef;
+            font-family: 'Lato', sans-serif;
+        }
+
+        nav {
+            background-color: #B22222;
+            padding: 15px 0;
+        }
+
+        .brand-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.7rem;
+            color: white !important;
+            letter-spacing: .5px;
+        }
+
+        nav .nav-link {
+            color: white !important;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+
+        nav .nav-link:hover,
+        .brand-title:hover {
+            color: #f7f4ef !important;
+        }
+
+        .hero {
+            background-image: url("{{ url_for('static', filename='img/fondo_manzanas.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            height: 330px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Montserrat';
+            text-shadow: 2px 2px 8px rgba(0,0,0,.4);
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat';
+            color: #ed3c3c;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .btn-meraki {
+            background-color: #ed3c3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            border: none;
+        }
+
+        .btn-meraki:hover {
+            background-color: #ed3c3c;
+            color: white;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,.1);
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 25px rgba(0,0,0,.2);
+        }
+
+        footer {
+            margin-top: 80px;
+            padding: 40px;
+            background-color: #ed3c3c;
+            text-align: center;
+            color: white;
+            font-size: .9rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand brand-title" href="{{ url_for('home') }}">Meraki Apples</a>
+
+        <div class="ms-auto">
+            <a href="{{ url_for('home') }}" class="nav-link d-inline">Inicio</a>
+            <a href="{{ url_for('menu') }}" class="nav-link d-inline">Menú</a>
+            <a href="{{ url_for('cliente_login') }}" class="nav-link d-inline">Clientes</a>
+            <a href="{{ url_for('admin_login') }}" class="nav-link d-inline">Empleados</a>
+        </div>
+    </div>
+</nav>
+
+<div class="hero">
+    Meraki Apples
+</div>
+
+<div class="container my-5">
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    © 2026 Meraki Apples — Hecho con amor ♡
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

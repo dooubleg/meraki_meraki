@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+
+<audio id="notification-sound"
+       src="{{ url_for('static', filename='sounds/new-notification-09-352705.mp3') }}">
+</audio>
+
+<div class="confirmation-container text-center">
+
+    <div class="check-circle">✓</div>
+
+    <h1 class="mt-3">¡Pedido generado con éxito!</h1>
+
+    <p class="lead mt-3">
+        Gracias <strong>{{ nombre }}</strong> 💚
+    </p>
+
+    <h2 class="ticket-box">PED-{{ "%03d"|format(pedido_id) }}</h2>
+
+    <p class="mt-3">
+        Estatus:
+        <span class="estatus-box">{{ estatus | capitalize }}</span>
+    </p>
+
+    <p class="mt-3">
+        Total a pagar:
+        <strong style="font-size:1.4rem; color:#B22222;">${{ total }}</strong>
+    </p>
+
+    <p class="mt-4" style="max-width:700px; margin:auto;">
+        Da clic en el botón para confirmar tu pedido por WhatsApp 📲
+    </p>
+
+    <a href="{{ wa_link }}"
+       target="_blank"
+       class="btn-whatsapp mt-4">
+        Confirmar en WhatsApp
+    </a>
+
+</div>
+
+<style>
+.confirmation-container {
+    padding: 50px 20px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    margin-top: 40px;
+}
+
+.check-circle {
+    width: 90px;
+    height: 90px;
+    background: #B22222;
+    border-radius: 50%;
+    font-size: 3rem;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    margin:auto;
+}
+
+.ticket-box {
+    background:#eee;
+    padding:10px 25px;
+    border-radius:12px;
+    display:inline-block;
+    font-weight: bold;
+    color: #B22222;
+}
+
+.estatus-box {
+    display: inline-block;
+    background: #B22222;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.btn-whatsapp {
+    background:#25D366;
+    padding:14px 24px;
+    border-radius:12px;
+    color:white;
+    font-weight:bold;
+    font-size:1.2rem;
+    text-decoration:none;
+    display:inline-block;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition:.25s ease-in-out;
+}
+
+.btn-whatsapp:hover {
+    background:#1ebe5d;
+    transform: scale(1.06);
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const audio = document.getElementById("notification-sound");
+
+    if (!audio) return;
+
+    setTimeout(() => {
+        audio.volume = 0.55;
+        audio.play().catch(() => {});
+    }, 350);
+});
+</script>
+
+{% endblock %}

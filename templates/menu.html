@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="text-center mb-5">
+    <h1 class="section-title">Menú Meraki Apples</h1>
+    <p class="lead" style="max-width: 700px; margin: 0 auto;">
+        Elige tus combinaciones favoritas y arma tu antojo perfecto 🍓🍏✨
+    </p>
+</div>
+
+<div class="row">
+    <div class="col-md-7">
+
+        <section class="mb-5">
+            <h2 class="menu-category">Fresas con chocolate</h2>
+            <p class="category-description">Fresas frescas bañadas en chocolate.</p>
+
+            <div class="product-list">
+                {% for nombre, precio in [
+                    ('Tamaño Chicas', 90),
+                    ('Tamaño Medianas', 125),
+                    ('Tamaño Grandes', 135)
+                ] %}
+                <div class="product-card-large">
+                    <img src="{{ url_for('static', filename='img/fresas_chocolate.jpeg') }}" class="product-img">
+                    <h4>{{ nombre }}</h4>
+                    <p class="price">${{ precio }}</p>
+                    <button class="btn-meraki w-100" type="button"
+                            onclick="addToCart('Fresas con chocolate - {{ nombre }}', {{ precio }})">
+                        Agregar al pedido
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="menu-category">Fresas Dubái</h2>
+            <p class="category-description">Crema de pistache, kataifi y chocolate belga.</p>
+
+            <div class="product-list">
+                {% for nombre, precio in [
+                    ('Chicas', 135),
+                    ('Medianas', 215),
+                    ('Grandes', 225)
+                ] %}
+                <div class="product-card-large">
+                    <img src="{{ url_for('static', filename='img/fresas_dubai.jpeg') }}" class="product-img">
+                    <h4>{{ nombre }}</h4>
+                    <p class="price">${{ precio }}</p>
+                    <button class="btn-meraki w-100" type="button"
+                            onclick="addToCart('Fresas Dubái - {{ nombre }}', {{ precio }})">
+                        Agregar al pedido
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="menu-category">Fresas con crema</h2>
+            <p class="category-description">Fresas frescas con crema dulce artesanal.</p>
+
+            <div class="product-list">
+                {% for nombre, precio in [
+                    ('Chicas', 75),
+                    ('Medianas', 95),
+                    ('Grandes', 120)
+                ] %}
+                <div class="product-card-large">
+                    <img src="{{ url_for('static', filename='img/fresas_crema.jpeg') }}" class="product-img">
+                    <h4>{{ nombre }}</h4>
+                    <p class="price">${{ precio }}</p>
+                    <button class="btn-meraki w-100" type="button"
+                            onclick="addToCart('Fresas con crema - {{ nombre }}', {{ precio }})">
+                        Agregar al pedido
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="menu-category">Fresas naturales</h2>
+
+            <div class="product-list">
+                {% for nombre, precio in [
+                    ('Chicas', 70),
+                    ('Medianas', 85),
+                    ('Grandes', 95)
+                ] %}
+                <div class="product-card-large">
+                    <img src="{{ url_for('static', filename='img/fresas_naturales.jpg') }}" class="product-img">
+                    <h4>{{ nombre }}</h4>
+                    <p class="price">${{ precio }}</p>
+                    <button class="btn-meraki w-100" type="button"
+                            onclick="addToCart('Fresas naturales - {{ nombre }}', {{ precio }})">
+                        Agregar al pedido
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="menu-category">Manzanas con chocolate</h2>
+            <p class="category-description">Chocolate Meraki + toppings premium.</p>
+
+            <img src="{{ url_for('static', filename='img/manzanas_chocolate.jpeg') }}" class="product-img-wide mb-3">
+
+            <div class="product-list">
+                {% for nombre, precio in [
+                    ('Original', 105),
+                    ('Conejito', 110),
+                    ('Oreo', 110),
+                    ('Nuez', 115)
+                ] %}
+                <div class="product-card-large">
+                    <h4>{{ nombre }}</h4>
+                    <p class="price">${{ precio }}</p>
+                    <button class="btn-meraki w-100" type="button"
+                            onclick="addToCart('Manzana chocolate - {{ nombre }}', {{ precio }})">
+                        Agregar al pedido
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="menu-category">Manzanas con chamoy</h2>
+            <p class="category-description">Chamoy, miguelito y toppings enchilados.</p>
+
+            <img src="{{ url_for('static', filename='img/manzanas_chamoy.jpeg') }}" class="product-img-wide mb-3">
+
+            <div class="product-list">
+                {% for nombre, precio in [
+                    ('Clásica chamoy', 95),
+                    ('Chamoy con miguelito', 100),
+                    ('Chamoy mix toppings', 105)
+                ] %}
+                <div class="product-card-large">
+                    <h4>{{ nombre }}</h4>
+                    <p class="price">${{ precio }}</p>
+                    <button class="btn-meraki w-100" type="button"
+                            onclick="addToCart('Manzana chamoy - {{ nombre }}', {{ precio }})">
+                        Agregar al pedido
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="menu-category">Box Mundial</h2>
+
+            <div class="product-list">
+                <div class="product-card-large">
+                    <img src="{{ url_for('static', filename='img/Mundial.jpeg') }}" class="product-img">
+                    <h4>Box Mundial</h4>
+                    <p class="price">$180</p>
+                    <button class="btn-meraki w-100" type="button"
+                            onclick="addToCart('Box Mundial', 180)">
+                        Agregar al pedido
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="col-md-5">
+        <div class="order-box shadow-sm p-4">
+            <h4>Tu pedido</h4>
+            <hr>
+
+            <p id="empty-cart-msg">Aún no has agregado productos 💚</p>
+            <ul id="cart-items" class="cart-items-list"></ul>
+
+            <p class="mt-3">
+                Total: $<span id="cart-total">0.00</span>
+            </p>
+
+            <form id="pedido-form" method="POST" action="{{ url_for('pedido') }}">
+                <label>Nombre</label>
+                <input class="form-control mb-3" name="nombre" required>
+
+                <label>Teléfono (WhatsApp)</label>
+                <input class="form-control mb-3" name="telefono" required>
+
+                <input type="hidden" name="detalles" id="detalles-input">
+                <input type="hidden" name="total" id="total-input">
+                <input type="hidden" name="items_json" id="items-json-input">
+
+                <button class="btn-meraki w-100" type="submit" id="btn-pedido">
+                    Generar pedido
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.menu-category {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #B22222;
+}
+
+.category-description {
+    font-size: .95rem;
+    color: #555;
+}
+
+.product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.product-card-large {
+    width: 30%;
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    text-align: center;
+}
+
+.product-img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.product-img-wide {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.product-card-large h4 {
+    margin: 5px 0;
+    font-size: 1.1rem;
+}
+
+.price {
+    font-weight: bold;
+    color: #B22222;
+}
+
+.order-box {
+    background: white;
+    border-radius: 12px;
+    position: sticky;
+    top: 20px;
+}
+
+.cart-items-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.btn-link-remove {
+    background: none;
+    border: none;
+    color: #B22222;
+    text-decoration: underline;
+    cursor: pointer;
+}
+</style>
+
+<script>
+let cart = [];
+
+function addToCart(nombre, precio) {
+    const existing = cart.find(item => item.nombre === nombre);
+
+    if (existing) {
+        existing.cantidad += 1;
+    } else {
+        cart.push({ nombre: nombre, precio: precio, cantidad: 1 });
+    }
+
+    renderCart();
+}
+
+function removeFromCart(nombre) {
+    cart = cart.filter(item => item.nombre !== nombre);
+    renderCart();
+}
+
+function renderCart() {
+    const list = document.getElementById("cart-items");
+    const totalSpan = document.getElementById("cart-total");
+    const emptyMsg = document.getElementById("empty-cart-msg");
+
+    list.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(item => {
+        const subtotal = item.precio * item.cantidad;
+        total += subtotal;
+
+        const li = document.createElement("li");
+        li.className = "cart-item";
+
+        li.innerHTML = `
+            <div>
+                <strong>${item.nombre}</strong><br>
+                Cantidad: ${item.cantidad}
+            </div>
+            <button class="btn-link-remove" type="button"
+                    onclick="removeFromCart('${item.nombre}')">
+                Quitar
+            </button>
+        `;
+
+        list.appendChild(li);
+    });
+
+    totalSpan.textContent = total.toFixed(2);
+
+    document.getElementById("detalles-input").value =
+        cart.map(i => `${i.cantidad}x ${i.nombre}`).join(" | ");
+
+    document.getElementById("total-input").value = total.toFixed(2);
+    document.getElementById("items-json-input").value = JSON.stringify(cart);
+
+    emptyMsg.style.display = cart.length === 0 ? "block" : "none";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("pedido-form");
+    const btnPedido = document.getElementById("btn-pedido");
+
+    form.addEventListener("submit", e => {
+        if (cart.length === 0) {
+            e.preventDefault();
+            alert("Agrega al menos un producto.");
+            return;
+        }
+
+        btnPedido.textContent = "Procesando pedido...";
+        btnPedido.disabled = true;
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .detalle-box {
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0,0,0,.08);
+        max-width: 750px;
+        margin: 40px auto;
+    }
+
+    .detalle-title {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1e3932;
+        margin-bottom: 20px;
+        font-family: 'Montserrat';
+    }
+
+    table th {
+        background: #1e3932;
+        color: white;
+    }
+
+    .btn-meraki {
+        background: #1e3932;
+        color: white;
+        border-radius: 10px;
+        padding: 10px 18px;
+        border: none;
+    }
+
+    .btn-meraki:hover {
+        background: #274f44;
+    }
+</style>
+
+<div class="detalle-box">
+
+    <h2 class="detalle-title">Pedido #{{ pedido.id }}</h2>
+
+    <p><strong>Cliente:</strong> {{ pedido.nombre_cliente }}</p>
+    <p><strong>Teléfono:</strong> {{ pedido.telefono }}</p>
+    <p><strong>Estatus actual:</strong> {{ pedido.estatus }}</p>
+    <p><strong>Total:</strong> ${{ pedido.total }}</p>
+
+    <hr>
+
+    <h4 style="font-weight:700;">Productos del pedido</h4>
+
+    <table class="table mt-3">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio c/u</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for item in items %}
+            <tr>
+                <td>{{ item.nombre_producto }}</td>
+                <td>${{ '%.2f'|format(item.precio) }}</td>
+                <td>{{ item.cantidad }}</td>
+                <td>${{ '%.2f'|format(item.precio * item.cantidad) }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h4 style="font-weight:700;">Actualizar estatus</h4>
+
+    <form action="{{ url_for('actualizar_pedido', id=pedido.id) }}" method="POST">
+
+        <label class="mt-2">Estatus</label>
+        <select class="form-select mb-3" name="estatus">
+            <option value="pendiente" {% if pedido.estatus == 'pendiente' %}selected{% endif %}>Pendiente</option>
+            <option value="proceso" {% if pedido.estatus == 'proceso' %}selected{% endif %}>En proceso</option>
+            <option value="listo" {% if pedido.estatus == 'listo' %}selected{% endif %}>Listo para entregar</option>
+        </select>
+
+        <label>Tiempo estimado (opcional)</label>
+        <input class="form-control mb-3" name="tiempo_estimado"
+               value="{{ pedido.tiempo_estimado or '' }}">
+
+        <button class="btn-meraki">Guardar cambios</button>
+        <a href="{{ url_for('admin_pedidos') }}" class="btn btn-secondary">Volver</a>
+    </form>
+
+</div>
+
+{% endblock %}

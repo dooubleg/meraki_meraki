@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Menú</h2>
+
+<p>Productos cargados: {{ productos|length }}</p>
+
+<ul>
+    {% for p in productos %}
+        <li>{{ p['nombre'] }} - ${{ p['precio'] }}</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
